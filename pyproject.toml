@@ -1,7 +1,7 @@
 [project]
 name = "ml-release-gate-agent"
 version = "0.1.0"
-description = "Add your description here"
+description =  "ML release gate for EuroSAT models with an LLM agent that explains PASS/BLOCK decisions"
 readme = "README.md"
 authors = [
     { name = "Saad Bubere", email = "saadbubere004@gmail.com" }
@@ -15,3 +15,9 @@ ml-release-gate-agent = "ml_release_gate_agent:main"
 [build-system]
 requires = ["uv_build>=0.13.12,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]

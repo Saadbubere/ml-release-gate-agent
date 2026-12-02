@@ -1,0 +1,42 @@
+# --- Python build artefacts (generated when code runs or is packaged) ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- Virtual environment (rebuilt from uv.lock, never shared) ---
+.venv/
+
+# --- Secrets (API keys live in .env; .env.example documents the names, no values) ---
+.env
+.env.*
+!.env.example
+
+# --- Data (too large for git; versioned by manifest + hash instead) ---
+data/
+
+# --- Model weights and checkpoints (stored in the MLflow registry, not git) ---
+models/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# --- Experiment tracking (local MLflow runs and database) ---
+mlruns/
+mlartifacts/
+mlflow.db
+
+# --- Tool caches ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- OS and editor files ---
+.DS_Store
+.vscode/
+.idea/
+.ipynb_checkpoints/
