@@ -22,11 +22,14 @@ I am building this myself to learn. Act as a senior engineer and reviewer, not a
 ## Stack
 - Python 3.12, managed with uv (`uv sync`, `uv add`, `uv run`)
 - src layout: code in `src/ml_release_gate_agent/`, tests in `tests/`
-- pytest for tests; ruff and mypy for code quality (being added)
+- pytest for tests; ruff (lint + format) and mypy (strict) for code quality, configured in `pyproject.toml`
 
 ## Commands
 - Install / sync: `uv sync`
 - Run tests: `uv run pytest -v`
+- Lint: `uv run ruff check .` (auto-fix: `uv run ruff check --fix .`)
+- Format: `uv run ruff format .`
+- Type-check: `uv run mypy`
 
 ## Code rules
 - Type hints on all functions.
