@@ -8,7 +8,12 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "mlflow>=3.18.0",
+    "numpy>=2.5.5",
     "pydantic>=2.14.4",
+    "scikit-learn>=1.9.1",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
 ]
 
 [project.scripts]
@@ -32,3 +37,20 @@ files = ["src", "tests"]
 plugins = ["pydantic.mypy"]
 strict = true
 warn_unreachable = true
+
+# torchvision and scikit-learn ship no type information. Ignore only these;
+# everything else (torch, numpy, pydantic, mlflow) is still fully checked.
+[[tool.mypy.overrides]]
+module = ["torchvision", "torchvision.*", "sklearn", "sklearn.*"]
+ignore_missing_imports = true
+
+# CI runs on Linux, where PyPI torch pulls several GB of CUDA libraries.
+# Use PyTorch's CPU-only wheels there; macOS keeps PyPI torch (with MPS).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
