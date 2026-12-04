@@ -7,7 +7,9 @@ authors = [
     { name = "Saad Bubere", email = "saadbubere004@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pydantic>=2.14.4",
+]
 
 [project.scripts]
 ml-release-gate-agent = "ml_release_gate_agent:main"
@@ -27,5 +29,6 @@ select = ["E", "F", "I", "B", "UP", "BLE"]
 
 [tool.mypy]
 files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
 strict = true
 warn_unreachable = true
