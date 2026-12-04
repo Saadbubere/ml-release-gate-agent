@@ -1,0 +1,39 @@
+# Release gate policy for EuroSAT image classifiers.
+#
+# These thresholds are initial policy choices, not measured results.
+# Revisit them once real baseline runs exist in MLflow.
+
+[[rules]]
+id = "min-accuracy"
+kind = "threshold"
+metric = "accuracy"
+min_value = 0.90
+
+[[rules]]
+id = "min-macro-f1"
+kind = "threshold"
+metric = "macro_f1"
+min_value = 0.90
+
+[[rules]]
+id = "per-class-recall-floor"
+kind = "per_class_recall"
+min_recall = 0.80
+classes = [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake",
+]
+
+[[rules]]
+id = "no-macro-f1-regression"
+kind = "regression"
+metric = "macro_f1"
+max_drop = 0.01
