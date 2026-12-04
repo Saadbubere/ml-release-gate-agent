@@ -1,0 +1,24 @@
+# Training run configuration for EuroSAT (ResNet-18).
+# Paths are relative to the repository root.
+
+# --- Data -------------------------------------------------------------------
+data_dir = "data"
+# Committed to git: fixes which images are train/val/test for every run.
+split_file = "splits/eurosat.json"
+val_fraction = 0.15
+test_fraction = 0.15
+image_size = 64          # EuroSAT tiles are natively 64x64
+
+# --- Training ---------------------------------------------------------------
+seed = 42
+epochs = 5
+batch_size = 128
+learning_rate = 0.001
+weight_decay = 0.0001
+pretrained = true        # ImageNet weights, fine-tuned end to end
+device = "auto"          # cuda > mps > cpu
+num_workers = 0
+
+# --- Tracking ---------------------------------------------------------------
+mlflow_tracking_uri = "sqlite:///mlflow.db"
+mlflow_experiment = "eurosat-resnet18"

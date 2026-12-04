@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from ml-release-gate-agent!")
+"""ML release gate for EuroSAT classifiers, with an agent that explains decisions."""

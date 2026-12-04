@@ -24,7 +24,12 @@ class EvaluationReport(_Frozen):
     Values are deliberately not range-checked here: a NaN or missing metric
     must still produce a report so the gate can fail closed with a reason,
     instead of the pipeline crashing before a decision exists.
+
+    NaN is written to JSON as `NaN` (not `null`) so a saved report reloads
+    with the same values and the gate still sees, and blocks on, the NaN.
     """
+
+    model_config = ConfigDict(ser_json_inf_nan="constants")
 
     model_version: str = Field(min_length=1)
     dataset_split: str = Field(min_length=1)

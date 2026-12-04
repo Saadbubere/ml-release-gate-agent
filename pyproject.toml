@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.scripts]
-ml-release-gate-agent = "ml_release_gate_agent:main"
+ml-release-gate-agent = "ml_release_gate_agent.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.12,<0.14.0"]
